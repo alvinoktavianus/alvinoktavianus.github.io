@@ -34,4 +34,4 @@ This Next version has breaking changes. Read `node_modules/next/dist/docs/` befo
 
 ## Static export
 
-`output: "export"`, `trailingSlash: true`, no `basePath`. `app/sitemap.ts` and `app/robots.ts` need `export const dynamic = "force-static"`. `public/og.png` and `app/icon.svg` were drawn from font outlines, no generator script is kept.
+`output: "export"`, `trailingSlash: true`, no `basePath`. `app/sitemap.ts`, `app/robots.ts` and `app/llms.txt/route.ts` need `export const dynamic = "force-static"`. `public/og.png` and `app/icon.svg` were drawn from font outlines, no generator script is kept.
