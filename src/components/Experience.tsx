@@ -25,7 +25,10 @@ export function Experience() {
           {experience.title}
         </Typography>
       </Box>
-      <Box sx={{ ...bodyColSx, display: "flex", flexDirection: "column", gap: 5 }}>
+      <Box
+        className="reveal"
+        sx={{ ...bodyColSx, display: "flex", flexDirection: "column", gap: 5 }}
+      >
         <Box>
           <Box
             sx={{

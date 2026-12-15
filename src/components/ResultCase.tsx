@@ -9,6 +9,7 @@ export function ResultCase({ item }: { item: ResultItem }) {
   return (
     <Box
       component="article"
+      className="reveal"
       sx={{
         display: "flex",
         flexWrap: "wrap",

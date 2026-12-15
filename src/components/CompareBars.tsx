@@ -11,7 +11,10 @@ function BarRow({ label, value, percent, now }: RowProps) {
         {label}
       </Typography>
       <Box aria-hidden="true" sx={{ flex: "1 1 auto", height: 10 }}>
-        <Box sx={{ width: `${percent}%`, height: 10, bgcolor: now ? "accent500" : "line200" }} />
+        <Box
+          className={now ? "bar-fill" : undefined}
+          sx={{ width: `${percent}%`, height: 10, bgcolor: now ? "accent500" : "line200" }}
+        />
       </Box>
       <Typography
         variant="caption"

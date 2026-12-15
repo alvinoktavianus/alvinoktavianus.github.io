@@ -51,6 +51,7 @@ export function Contact() {
     <Box
       component="section"
       id="contact"
+      className="reveal"
       aria-labelledby="contact-h"
       sx={{
         mt: "clamp(24px, 4vw, 48px)",

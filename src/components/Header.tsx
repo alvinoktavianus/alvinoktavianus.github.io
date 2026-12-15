@@ -8,7 +8,7 @@ import { useColorScheme } from "@mui/material/styles";
 import DarkModeSharp from "@mui/icons-material/DarkModeSharp";
 import LightModeSharp from "@mui/icons-material/LightModeSharp";
 import { nav, site } from "@/content";
-import { motion } from "@/theme";
+import { motion } from "@/motion";
 
 function ThemeToggle() {
   const { mode, systemMode, setMode } = useColorScheme();
@@ -42,8 +42,8 @@ function ThemeToggle() {
         }),
       })}
     >
-      <LightModeSharp className="icon-sun" aria-hidden="true" />
-      <DarkModeSharp className="icon-moon" aria-hidden="true" />
+      <LightModeSharp className="icon-sun icon-swap" aria-hidden="true" />
+      <DarkModeSharp className="icon-moon icon-swap" aria-hidden="true" />
     </ButtonBase>
   );
 }
@@ -54,8 +54,13 @@ const linkSx = {
   minHeight: 44,
   color: "text.secondary",
   fontSize: 15,
-  transition: `color ${motion}`,
-  "&:hover": { color: "text.primary" },
+  // Underline grows from the left on hover and keyboard focus.
+  backgroundImage: "linear-gradient(currentColor, currentColor)",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "0 calc(100% - 8px)",
+  backgroundSize: "0 1px",
+  transition: `color ${motion}, background-size ${motion}`,
+  "&:hover, &:focus-visible": { color: "text.primary", backgroundSize: "100% 1px" },
 } as const;
 
 export function Header() {

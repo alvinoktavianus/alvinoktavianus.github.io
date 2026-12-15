@@ -23,7 +23,10 @@ export function People() {
           {people.title}
         </Typography>
       </Box>
-      <Box sx={{ ...bodyColSx, display: "flex", flexDirection: "column", gap: 4 }}>
+      <Box
+        className="reveal"
+        sx={{ ...bodyColSx, display: "flex", flexDirection: "column", gap: 4 }}
+      >
         <Typography variant="inherit" sx={{ fontSize: 21, lineHeight: "32px", maxWidth: "34em" }}>
           {people.lead}
         </Typography>

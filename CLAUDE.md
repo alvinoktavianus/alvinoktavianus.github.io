@@ -28,7 +28,7 @@ This Next version has breaking changes. Read `node_modules/next/dist/docs/` befo
 
 - Email address never in HTML or source as a whole string: `Contact.tsx` joins `emailUser` and `emailDomain` in the browser.
 - No personal phone, Gmail, secrets, analytics, form, backend, Tailwind, Google Fonts. Fonts come from `@fontsource`.
-- Motion: state changes only, use the `motion` const from `src/theme.ts` (120ms, `cubic-bezier(0.2, 0, 0, 1)`). No scroll or entrance animation.
+- Motion: short and one-shot, use `motion` from `src/motion.ts` (120ms, `cubic-bezier(0.2, 0, 0, 1)`). Scroll reveals (`.reveal`, `.bar-fill`) and `.icon-swap` live in the theme, CSS only, inside `prefers-reduced-motion: no-preference` with `@supports`. Translate at most 24px, no infinite loops, no flashing, content visible without JS.
 - Targets at least 44px, visible focus ring, AA contrast both themes, heading order h1, h2, h3.
 - External links open in the same tab. `target="_blank"` needs `rel="noopener noreferrer"`.
 

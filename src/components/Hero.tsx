@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import { hero } from "@/content";
+import { motion } from "@/motion";
 import { NumbersPanel } from "./NumbersPanel";
 
 export function Hero() {
@@ -25,6 +26,7 @@ export function Hero() {
         <Typography
           component="h1"
           variant="inherit"
+          className="rise"
           sx={{
             fontSize: "clamp(36px, 5.2vw, 64px)",
             lineHeight: 1.06,
@@ -35,9 +37,22 @@ export function Hero() {
         >
           {hero.headline}
         </Typography>
-        <Typography sx={{ color: "text.secondary", maxWidth: "58ch" }}>{hero.subline}</Typography>
+        <Typography
+          className="rise"
+          sx={{ color: "text.secondary", maxWidth: "58ch", "--rise-delay": "60ms" }}
+        >
+          {hero.subline}
+        </Typography>
         <Box
-          sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px 28px", pt: 1 }}
+          className="rise"
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: "12px 28px",
+            pt: 1,
+            "--rise-delay": "120ms",
+          }}
         >
           <Button
             href="#contact"
@@ -63,6 +78,7 @@ export function Hero() {
               fontWeight: 500,
               textUnderlineOffset: "4px",
               textDecorationColor: "var(--mui-palette-line300)",
+              transition: `text-decoration-color ${motion}`,
               "&:hover": { textDecorationColor: "currentColor" },
             }}
           >

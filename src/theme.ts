@@ -3,6 +3,7 @@
 import type { CSSProperties } from "react";
 import { createTheme, responsiveFontSizes } from "@mui/material/styles";
 import type { Shadows } from "@mui/material/styles";
+import { motion } from "./motion";
 
 // Extra design tokens: bg-100, line-100/200/300 and accent-500 from the design system.
 declare module "@mui/material/styles" {
@@ -38,8 +39,6 @@ declare module "@mui/material/Typography" {
 
 const sans = '"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
 const mono = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-
-export const motion = "120ms cubic-bezier(0.2, 0, 0, 1)";
 
 export const theme = responsiveFontSizes(
   createTheme({
@@ -129,7 +128,15 @@ export const theme = responsiveFontSizes(
     components: {
       MuiButton: {
         defaultProps: { disableElevation: true },
-        styleOverrides: { root: { minHeight: 44, transition: `background-color ${motion}` } },
+        styleOverrides: {
+          root: {
+            minHeight: 44,
+            transition: `background-color ${motion}, border-color ${motion}`,
+            "@media (prefers-reduced-motion: no-preference)": {
+              "&:active": { transform: "translateY(1px)" },
+            },
+          },
+        },
       },
       MuiCard: { defaultProps: { elevation: 0, variant: "outlined" } },
       MuiPaper: {
@@ -169,6 +176,35 @@ export const theme = responsiveFontSizes(
           ":focus-visible": {
             outline: `2px solid ${theme.vars.palette.primary.light}`,
             outlineOffset: 2,
+          },
+          // Decorative motion: opt in only without a reduced-motion preference, and only
+          // on screen so print never catches content mid-reveal. Browsers without
+          // scroll-driven animations show the final state.
+          "@keyframes reveal": { from: { opacity: 0, translate: "0 16px" } },
+          "@keyframes bar-grow": { from: { scale: "0 1" } },
+          "@keyframes rise": { from: { opacity: 0, translate: "0 12px" } },
+          "@keyframes icon-in": { from: { opacity: 0, rotate: "-45deg" } },
+          "@media screen and (prefers-reduced-motion: no-preference)": {
+            html: { scrollBehavior: "smooth" },
+            // One-shot hero entrance, 400ms at most including the stagger delay.
+            ".rise": {
+              animation: "rise 280ms cubic-bezier(0.2, 0, 0, 1) backwards",
+              animationDelay: "var(--rise-delay, 0ms)",
+            },
+            ".icon-swap": { animation: "icon-in 200ms cubic-bezier(0.2, 0, 0, 1)" },
+            "@supports ((animation-timeline: view()) and (animation-range: entry))": {
+              ".reveal": {
+                animation: "reveal auto linear both",
+                animationTimeline: "view()",
+                animationRange: "entry 0% entry 60%",
+              },
+              ".bar-fill": {
+                transformOrigin: "left",
+                animation: "bar-grow auto linear both",
+                animationTimeline: "view()",
+                animationRange: "entry 0% cover 25%",
+              },
+            },
           },
           "@media (prefers-reduced-motion: reduce)": {
             "*, *::before, *::after": {

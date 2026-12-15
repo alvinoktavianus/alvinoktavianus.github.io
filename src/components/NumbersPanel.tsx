@@ -5,7 +5,9 @@ import { numbers } from "@/content";
 export function NumbersPanel() {
   return (
     <Box
+      className="rise"
       sx={{
+        "--rise-delay": "120ms",
         flex: "1 1 300px",
         minWidth: 0,
         maxWidth: 420,
