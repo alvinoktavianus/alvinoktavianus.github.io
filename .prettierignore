@@ -1,0 +1,10 @@
+.next
+out
+build
+node_modules
+yarn.lock
+next-env.d.ts
+.playwright-mcp
+design
+.yarn
+.pnp.*
