@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  other: { google: "notranslate" },
   openGraph: {
     type: "website",
     url: "/",
@@ -44,7 +45,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The color-scheme script sets data-theme on <html> before hydration.
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" translate="no" suppressHydrationWarning>
       <body>
         <InitColorSchemeScript attribute="data-theme" />
         <AppRouterCacheProvider>
